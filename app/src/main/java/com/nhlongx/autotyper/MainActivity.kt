@@ -1,20 +1,33 @@
 package com.nhlongx.autotyper
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
     private val pickRequest = 42
+    private val notifRequest = 43
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Xin quyền thông báo cho Android 13+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), notifRequest)
+            }
+        }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -30,8 +43,12 @@ class MainActivity : AppCompatActivity() {
                         Uri.parse("package:$packageName")
                     ))
                 } else {
-                    startService(Intent(this@MainActivity, OverlayService::class.java))
-                    Toast.makeText(this@MainActivity, "overlay bật", Toast.LENGTH_SHORT).show()
+                    try {
+                        startService(Intent(this@MainActivity, OverlayService::class.java))
+                        Toast.makeText(this@MainActivity, "overlay bật", Toast.LENGTH_SHORT).show()
+                    } catch (e: Exception) {
+                        Toast.makeText(this@MainActivity, "Lỗi bật overlay: ${e.message}", Toast.LENGTH_LONG).show()
+                    }
                 }
             }
         }

@@ -4,7 +4,6 @@ import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
-import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.view.*
@@ -45,7 +44,7 @@ class OverlayService : Service() {
             .createNotificationChannel(ch)
 
         val notif = Notification.Builder(this, "overlay_ch")
-            .setContentTitle("AutoTyper")
+            .setContentTitle("Nhlongx 751")
             .setContentText("đang chạy")
             .setSmallIcon(android.R.drawable.ic_menu_edit)
             .build()
@@ -78,10 +77,14 @@ class OverlayService : Service() {
     }
 
     private fun buildMenu() {
-        menuView = LayoutInflater.from(this).inflate(R.layout.overlay_menu, null)
-        wm.addView(menuView, overlayParams())
-        makeDraggable(menuView)
-        wireMenu()
+        try {
+            menuView = LayoutInflater.from(this).inflate(R.layout.overlay_menu, null)
+            wm.addView(menuView, overlayParams())
+            makeDraggable(menuView)
+            wireMenu()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Lỗi tạo menu: ${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun wireMenu() {

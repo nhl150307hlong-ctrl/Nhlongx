@@ -40,6 +40,6 @@ class TyperAccessibilityService : AccessibilityService() {
     }
 
     fun pressEnter(node: AccessibilityNodeInfo) {
-        node.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER)
+        node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
     }
 }

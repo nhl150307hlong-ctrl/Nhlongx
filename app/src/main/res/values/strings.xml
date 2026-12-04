@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AutoTyper</string>
+    <string name="accessibility_desc">gõ tự động từ file txt vào ô nhập đang focus</string>
+</resources>
